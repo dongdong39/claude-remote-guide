@@ -1,0 +1,330 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>하망이의 폰으로 클로드코드 조작하기 가이드</title>
+    <meta name="description" content="집에 있는 맥미니의 클로드 코드를 밖에서 핸드폰으로 조작하는 방법. T3 Code + T3 Connect로 10분이면 끝!">
+    <meta property="og:title" content="폰으로 집 맥미니의 클로드 코드 조작하기">
+    <meta property="og:description" content="코딩 몰라도 OK! T3 Code로 밖에서도 핸드폰 하나로 클로드에게 일 시키는 방법">
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="header-icons" aria-hidden="true">🖥️ <span class="wave">〰️</span> 📱</div>
+        <h1>밖에서도 핸드폰으로<br>집 맥미니의 클로드 조작하기</h1>
+        <p>T3 Code 하나면 카페에서도, 출근길 지하철에서도<br>집에 있는 클로드에게 일을 시킬 수 있어요.</p>
+        <span class="badge">⏱ 약 10분 · 코딩 몰라도 OK</span>
+    </header>
+
+    <!-- 목차 -->
+    <nav class="toc">
+        <a href="#concept">이게 뭐예요?</a>
+        <a href="#ready">준비물</a>
+        <a href="#step1">1. 잠자기 끄기</a>
+        <a href="#step2">2. 맥미니 연결 켜기</a>
+        <a href="#step3">3. 폰 앱 연결</a>
+        <a href="#use">사용하기</a>
+        <a href="#safe">안전하게</a>
+        <a href="#faq">문제 해결</a>
+    </nav>
+
+    <main class="container">
+
+        <!-- 개념 -->
+        <section id="concept" class="card">
+            <h2>💡 이게 뭐예요?</h2>
+            <p>한 줄로 말하면, <b>핸드폰을 집 맥미니의 "리모컨"으로 만드는 것</b>이에요.</p>
+
+            <div class="diagram">
+                <div class="node">
+                    <div class="node-icon">📱</div>
+                    <div class="node-title">내 핸드폰</div>
+                    <div class="node-desc">리모컨<br>(지시만 보냄)</div>
+                </div>
+                <div class="arrow">
+                    <span>인터넷</span>
+                    <div class="line"></div>
+                    <span class="sub">T3 Connect</span>
+                </div>
+                <div class="node home">
+                    <div class="node-icon">🖥️</div>
+                    <div class="node-title">집 맥미니</div>
+                    <div class="node-desc">실제로 일하는 곳<br>(클로드 코드 실행)</div>
+                </div>
+            </div>
+
+            <ul class="check">
+                <li><b>실제 작업은 전부 맥미니에서</b> 일어나요. 폰은 화면을 보여주고 메시지를 보내는 역할만 해요.</li>
+                <li>그래서 <b>맥미니는 항상 켜져 있어야</b> 해요. (꺼지거나 잠들면 리모컨이 안 먹혀요)</li>
+                <li>폰에는 클로드를 따로 설치하거나 로그인할 필요가 없어요.</li>
+            </ul>
+
+            <div class="glossary">
+                <h3>📖 용어 3개만 알면 돼요</h3>
+                <dl>
+                    <dt>클로드 코드 (Claude Code)</dt>
+                    <dd>컴퓨터에서 직접 파일을 만들고 고쳐주는 AI 비서</dd>
+                    <dt>T3 Code</dt>
+                    <dd>클로드 코드를 보기 좋은 채팅 화면으로 쓰게 해주는 무료 앱 (맥 + 폰 둘 다 있어요)</dd>
+                    <dt>T3 Connect</dt>
+                    <dd>밖에서도 폰 → 집 맥미니로 연결해주는 다리 역할 (무료, 공유기 설정 필요 없음)</dd>
+                </dl>
+            </div>
+        </section>
+
+        <!-- 준비물 -->
+        <section id="ready" class="card">
+            <h2>🧰 준비물 체크리스트</h2>
+            <p class="muted">눌러서 체크해 보세요. 다 체크되면 시작!</p>
+            <ul class="todo" data-group="ready">
+                <li><label><input type="checkbox"> <span><b>맥미니</b> — 전원 연결 + 인터넷 연결된 상태</span></label></li>
+                <li><label><input type="checkbox"> <span>맥미니에 <b>T3 Code 앱</b> 설치됨 <small>(<a href="https://github.com/pingdotgg/t3code/releases" target="_blank" rel="noopener">다운로드</a>)</small></span></label></li>
+                <li><label><input type="checkbox"> <span>맥미니에서 <b>클로드 코드 로그인</b> 완료 <small>(T3 Code에서 클로드와 대화가 되면 OK)</small></span></label></li>
+                <li><label><input type="checkbox"> <span><b>핸드폰</b> — 아이폰 또는 안드로이드</span></label></li>
+            </ul>
+            <div class="tip">
+                <b>💰 비용은?</b> T3 Code와 T3 Connect는 <b>무료</b>예요. (맥/PC 3대까지 무료, 폰은 몇 대든 상관없음)<br>
+                클로드 사용료는 원래 쓰던 클로드 요금제 그대로예요.
+            </div>
+        </section>
+
+        <!-- Step 1 -->
+        <section id="step1" class="card step">
+            <div class="step-num">STEP 1</div>
+            <h2>😴 맥미니 잠자기 끄기</h2>
+            <p>맥미니가 잠들면 폰에서 연결이 끊겨요. <b>한 번만</b> 설정해 두면 돼요.</p>
+            <ol class="steps">
+                <li>화면 왼쪽 위 <b> (사과 메뉴)</b> → <b>시스템 설정</b> 클릭</li>
+                <li>왼쪽 목록에서 <b>에너지</b> 클릭</li>
+                <li><b>"디스플레이가 꺼져 있을 때 자동으로 잠자기 방지"</b> 를 <span class="on">켬</span></li>
+                <li>(추천) <b>"정전 후 자동으로 시작"</b> 도 <span class="on">켬</span> → 정전이 나도 다시 켜져요</li>
+            </ol>
+            <div class="tip">
+                <b>👀 모니터는 꺼져도 괜찮아요!</b> 화면만 꺼지고 맥미니는 계속 일하는 상태가 돼요.<br>
+                그리고 맥미니는 <b>로그인된 상태</b>로 두세요. (로그아웃하면 T3 Code도 멈춰요)
+            </div>
+        </section>
+
+        <!-- Step 2 -->
+        <section id="step2" class="card step">
+            <div class="step-num">STEP 2</div>
+            <h2>🔌 맥미니에서 "원격 연결" 켜기</h2>
+            <p>터미널에 <b>딱 한 줄</b>만 붙여넣으면 끝이에요. 무서워하지 마세요!</p>
+
+            <ol class="steps">
+                <li>
+                    <b>터미널</b> 열기<br>
+                    <small><kbd>⌘ Command</kbd> + <kbd>Space</kbd> 누르고 → <b>터미널</b> 입력 → <kbd>Enter</kbd></small>
+                </li>
+                <li>
+                    아래 명령어를 <b>복사</b>해서 터미널에 붙여넣고 <kbd>Enter</kbd>
+                    <div class="code">
+                        <code>t3 connect</code>
+                        <button class="copy" data-copy="t3 connect">복사</button>
+                    </div>
+                </li>
+                <li>
+                    브라우저가 열리면 <b>로그인</b> (구글 계정 등)<br>
+                    <small>⚠️ 여기서 로그인한 계정을 <b>꼭 기억</b>하세요. 폰에서도 <b>똑같은 계정</b>으로 로그인해야 해요!</small>
+                </li>
+                <li>
+                    잘 됐는지 확인하기
+                    <div class="code">
+                        <code>t3 connect status</code>
+                        <button class="copy" data-copy="t3 connect status">복사</button>
+                    </div>
+                    <small>결과에 <b class="ok">"Other devices can reach this machine"</b> 문구가 보이면 성공 🎉</small>
+                </li>
+            </ol>
+
+            <details class="more">
+                <summary>❓ 이 명령어가 뭘 하는 건가요?</summary>
+                <p><code>t3 connect</code> 는 두 가지를 한 번에 해줘요.</p>
+                <ul>
+                    <li><b>T3 Code를 "배경 모드"로 실행</b> — T3 Code 창을 닫아도, 맥미니를 재부팅해도 알아서 계속 켜져 있어요.</li>
+                    <li><b>T3 Connect 켜기</b> — 밖에 있는 내 폰이 집 맥미니를 찾아올 수 있게 해줘요.</li>
+                </ul>
+                <p>공유기 포트포워딩 같은 어려운 설정은 <b>전혀 필요 없어요.</b></p>
+            </details>
+
+            <details class="more">
+                <summary>🖱️ 터미널 말고 앱에서 하고 싶어요</summary>
+                <p>T3 Code 앱 → <b>Settings(설정)</b> → <b>Sharing &amp; access</b> → 로그인 → <b>T3 Connect</b> 켜기</p>
+                <p class="warn">단, 이 방법은 <b>T3 Code 창을 모두 닫으면 연결도 끊겨요.</b> 항상 켜두고 싶다면 위의 터미널 한 줄 방법을 추천해요.</p>
+            </details>
+        </section>
+
+        <!-- Step 3 -->
+        <section id="step3" class="card step">
+            <div class="step-num">STEP 3</div>
+            <h2>📱 핸드폰에서 연결하기</h2>
+            <ol class="steps">
+                <li>
+                    <b>T3 Code 앱 설치</b><br>
+                    <small>앱스토어(아이폰) / 플레이스토어(안드로이드)에서 <b>"T3 Code"</b> 검색</small>
+                </li>
+                <li>
+                    앱을 열고 <b>로그인</b><br>
+                    <small>⚠️ STEP 2에서 맥미니에 로그인한 것과 <b>같은 계정</b>이어야 해요!</small>
+                </li>
+                <li>목록에 뜬 <b>내 맥미니</b>를 선택</li>
+                <li>맥미니에 있던 <b>프로젝트와 대화 목록</b>이 보이면 연결 성공! 🎉</li>
+            </ol>
+            <div class="tip">
+                <b>💡 앱 설치 없이 쓰고 싶다면?</b> 폰 브라우저(사파리/크롬)에서 <a href="https://app.t3.codes" target="_blank" rel="noopener">app.t3.codes</a> 에 접속해서 같은 계정으로 로그인해도 돼요.
+            </div>
+            <div class="test-box">
+                <h3>✅ 진짜 밖에서도 되는지 테스트</h3>
+                <p>폰의 <b>와이파이를 끄고 LTE/5G로만</b> 접속해 보세요. 그래도 맥미니가 보이면 밖에서도 100% 됩니다!</p>
+            </div>
+        </section>
+
+        <!-- 사용하기 -->
+        <section id="use" class="card">
+            <h2>🎮 이제 이렇게 쓰면 돼요</h2>
+            <div class="grid">
+                <div class="mini">
+                    <div class="mini-icon">💬</div>
+                    <h3>일 시키기</h3>
+                    <p>프로젝트를 고르고 채팅하듯 메시지를 보내면, 집 맥미니에서 클로드가 작업을 시작해요.</p>
+                </div>
+                <div class="mini">
+                    <div class="mini-icon">👀</div>
+                    <h3>진행 상황 보기</h3>
+                    <p>클로드가 어떤 파일을 고치는지, 뭘 하는지 실시간으로 볼 수 있어요.</p>
+                </div>
+                <div class="mini">
+                    <div class="mini-icon">🙋</div>
+                    <h3>허락해 주기</h3>
+                    <p>클로드가 "이거 해도 될까요?" 물어보면 폰에서 바로 승인/거절할 수 있어요.</p>
+                </div>
+                <div class="mini">
+                    <div class="mini-icon">🔁</div>
+                    <h3>이어서 하기</h3>
+                    <p>맥미니 앞에서 하던 대화를 밖에서 폰으로 그대로 이어갈 수 있어요. 집에 오면 다시 맥에서!</p>
+                </div>
+            </div>
+            <div class="example">
+                <h3>📝 이런 식으로 말해보세요</h3>
+                <div class="bubble">"감사카드 페이지에서 인사말 두 번째 줄을 '와주셔서 정말 감사합니다'로 바꿔줘"</div>
+                <div class="bubble">"어제 만든 가계부 페이지 모바일에서 글자가 너무 작아. 좀 키워줘"</div>
+                <div class="bubble">"수정한 거 커밋하고 푸시까지 해줘"</div>
+            </div>
+            <details class="more">
+                <summary>🔔 작업 끝나면 폰으로 알림 받고 싶어요 (선택)</summary>
+                <p>맥미니 터미널에서 아래 명령어로 켤 수 있어요.</p>
+                <div class="code">
+                    <code>t3 connect publish</code>
+                    <button class="copy" data-copy="t3 connect publish">복사</button>
+                </div>
+                <p class="muted">켜면 프로젝트·대화 제목과 진행 상태가 알림을 위해 T3 서버로 전송돼요. 신경 쓰이면 꺼두셔도 괜찮아요.</p>
+            </details>
+        </section>
+
+        <!-- 보안 -->
+        <section id="safe" class="card">
+            <h2>🔒 안전하게 쓰기</h2>
+            <ul class="check">
+                <li><b>로그인 계정이 곧 열쇠예요.</b> 같은 계정으로 로그인한 기기는 내 맥미니를 조작할 수 있어요. 비밀번호 관리 잘 해주세요.</li>
+                <li><b>연결 링크·QR코드·코드는 비밀번호처럼!</b> 단톡방이나 SNS에 절대 올리지 마세요.</li>
+                <li><b>폰을 잃어버렸다면?</b> 맥미니의 T3 Code → <b>Settings</b> → <b>Sharing &amp; access</b> 에서 그 기기를 삭제하세요.</li>
+                <li><b>더 안전하게:</b> 같은 화면에서 <b>"Require approval for new devices"</b> 를 켜면, 새 기기가 접속할 때마다 맥미니에서 내가 허락해야 연결돼요.</li>
+            </ul>
+        </section>
+
+        <!-- FAQ -->
+        <section id="faq" class="card">
+            <h2>🛠 안 될 때 확인하기</h2>
+
+            <details class="faq">
+                <summary>폰에서 맥미니가 "오프라인"으로 떠요</summary>
+                <ol>
+                    <li>맥미니가 <b>잠들었거나 꺼졌는지</b> 확인 (마우스를 살짝 움직여 깨우기)</li>
+                    <li>STEP 1의 잠자기 방지가 켜져 있는지 확인</li>
+                    <li>맥미니 터미널에서 <code>t3 connect status</code> 로 상태 확인</li>
+                </ol>
+            </details>
+
+            <details class="faq">
+                <summary>폰에 맥미니가 아예 안 보여요</summary>
+                <p>99%는 <b>로그인 계정이 달라서</b>예요. 맥미니와 폰이 <b>같은 계정</b>인지 확인하세요.</p>
+                <p>계정을 다시 맞추려면 맥미니 터미널에서:</p>
+                <div class="code">
+                    <code>t3 connect logout &amp;&amp; t3 connect</code>
+                    <button class="copy" data-copy="t3 connect logout && t3 connect">복사</button>
+                </div>
+            </details>
+
+            <details class="faq">
+                <summary>T3 Code 창을 닫으니까 연결이 끊겨요</summary>
+                <p>앱 설정에서만 켰을 때 생기는 일이에요. STEP 2의 <code>t3 connect</code> 를 터미널에서 실행하면 창을 닫아도 계속 연결돼요.</p>
+            </details>
+
+            <details class="faq">
+                <summary>연결됐는데 응답이 없어요</summary>
+                <p>맥미니 터미널에서 T3 Code를 재시작해 보세요.</p>
+                <div class="code">
+                    <code>t3 service restart</code>
+                    <button class="copy" data-copy="t3 service restart">복사</button>
+                </div>
+            </details>
+
+            <details class="faq">
+                <summary>"Update T3 Code" 라는 메시지가 떠요</summary>
+                <p>맥미니와 폰의 T3 Code 버전이 달라서 그래요. 메시지에 나온 쪽(맥 앱 또는 폰 앱)을 <b>최신 버전으로 업데이트</b>해 주세요.</p>
+            </details>
+
+            <details class="faq">
+                <summary>클로드가 "데스크탑/문서 폴더를 못 읽는다"고 해요</summary>
+                <p>맥 보안 설정 때문이에요. <b>시스템 설정 → 개인정보 보호 및 보안 → 전체 디스크 접근 권한</b> 에서 <b>+</b> 버튼을 누르고 T3 Code를 추가해 주세요.</p>
+                <p class="muted">그래도 안 되면 <kbd>⌘ Command</kbd> + <kbd>Shift</kbd> + <kbd>G</kbd> 를 눌러 <code>~/.local/bin/t3</code> 를 입력하고 그 파일도 추가하세요. (터미널로 켠 배경 모드는 이 파일로 실행돼요)</p>
+            </details>
+
+            <details class="faq">
+                <summary>회사·학교 와이파이에서만 안 돼요</summary>
+                <p>일부 회사 네트워크는 T3 Connect가 쓰는 통로(7844번 포트)를 막아요. 폰을 <b>LTE/5G로 바꿔서</b> 접속해 보세요.</p>
+            </details>
+
+            <details class="faq">
+                <summary>한 달 동안 안 썼더니 다시 로그인하래요</summary>
+                <p>정상이에요. 보안을 위해 <b>30일 동안 안 쓴 기기</b>는 다시 연결해야 해요. 폰 앱에서 다시 로그인하면 돼요.</p>
+            </details>
+        </section>
+
+        <!-- 참고 -->
+        <section class="card subtle">
+            <h2>📚 다른 연결 방법 (참고용)</h2>
+            <p class="muted">위 방법(T3 Connect)이 가장 쉬워요. 아래는 궁금한 분만 보세요.</p>
+            <details class="more">
+                <summary>🏠 집 와이파이에서만 쓸 거예요 (QR코드 연결)</summary>
+                <p>맥미니 터미널에서 아래 두 줄을 차례로 실행하고, 화면에 뜬 QR코드를 폰 앱으로 찍으면 돼요.</p>
+                <div class="code"><code>t3 up --lan</code><button class="copy" data-copy="t3 up --lan">복사</button></div>
+                <div class="code"><code>t3 pair</code><button class="copy" data-copy="t3 pair">복사</button></div>
+                <p class="warn">QR코드는 <b>5분 뒤 만료</b>돼요. 그리고 <b>집 밖에서는 안 돼요.</b> (카페·호텔 와이파이에서는 쓰지 마세요)</p>
+            </details>
+            <details class="more">
+                <summary>🛡 Tailscale(개인 VPN)을 이미 쓰고 있어요</summary>
+                <p>맥미니와 폰 모두 Tailscale에 로그인하고, Tailscale 관리 화면에서 <b>MagicDNS</b> 와 <b>HTTPS Certificates</b> 를 켠 뒤:</p>
+                <div class="code"><code>t3 pair --tailscale</code><button class="copy" data-copy="t3 pair --tailscale">복사</button></div>
+                <p>나온 QR코드를 폰 앱으로 찍으면 돼요. 밖에서도 됩니다.</p>
+            </details>
+        </section>
+
+        <p class="source">
+            참고: <a href="https://github.com/pingdotgg/t3code/blob/main/docs/user/remote-access.md" target="_blank" rel="noopener">T3 Code 공식 문서 (Remote Access)</a> · T3 Code v0.1.14 기준 · 2026년 12월 작성<br>
+            앱 화면 메뉴 이름은 버전에 따라 조금 다를 수 있어요.
+        </p>
+
+        <footer class="footer">
+            <p>만든 사람: 하망이 🖥️📱</p>
+            <p>도움이 되셨다면 주변에 @hamang.house를 공유해주세요!</p>
+        </footer>
+    </main>
+
+    <div id="toast" class="toast">복사했어요! 터미널에 붙여넣기 (⌘V)</div>
+    <script src="script.js"></script>
+</body>
+</html>
